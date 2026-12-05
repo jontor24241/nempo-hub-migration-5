@@ -71,8 +71,7 @@
 - [ ] Compare the team page with https://www.nempogarut.com/team and correct deployment-specific differences that can be reproduced.
 
 ## Simple GGS storage for GitHub + Vercel
-- [ ] Import original GGS CMS records, transactions, and banners without replacing them with bundled defaults; blocked until the owner identifies an accessible old project or supplies a backup.
-- [ ] Recover original accounts through a supported account-preserving database transfer; blocked until the original source and its database export are available. Do not recreate accounts from guessed details.
+- [x] Owner clarified this migration only needs the appearance and system; old-data and account recovery are out of scope, and transaction records remain empty.
 - [x] Remove the technical server-configuration warning from GGS admin.
 - [x] Add private Vercel storage for GGS settings, bookings, transactions, and backups without the old database credentials.
 - [x] Keep existing Lovable Cloud data available; never overwrite it or silently store only on one device.
