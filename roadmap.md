@@ -60,10 +60,12 @@
       on the CMS sign-in screen, and public read rights on site settings and partnership proposals taken back.
       Full suite green: 1238 passed, 1 skipped (the site password rule needs that secret present).
 
-## Remix (new empty database) — in progress
+## Remix (new empty database)
 - [x] Tables, keys, indexes (migration 0000_nempo_tables)
-- [ ] Database functions and admin auto-grant trigger (/tmp/mig/b.sql, from database/external/01-schema.sql section 6-7)
-- [ ] Access rules and table permissions (section 8-9), plus indexes on team person_id foreign keys
-- [ ] Load starting content (database/external/02-seed.sql)
-- [ ] Admin sign-in set up and checked; home, /admin, /team checked in the browser
-- [ ] Team page looks different when deployed on Vercel: find the cause and make it match the preview
+- [x] Confirmed 13 database functions; restored verified-email admin auto-grant trigger.
+- [x] Restored 86 public-table policies, 2 storage policies, scoped table grants, and team person_id indexes.
+- [x] Kept intentionally empty content empty; bundled seed files were not loaded.
+- [x] Enabled email/password sign-in; shared admin and team accounts provisioned through the existing login flows.
+- [x] Home, /admin, and /team opened in the browser; both sign-ins reached their workspaces without runtime errors.
+- [x] Regenerated external setup SQL from the connected database catalog.
+- [ ] Compare the team page with https://www.nempogarut.com/team and correct deployment-specific differences that can be reproduced.
