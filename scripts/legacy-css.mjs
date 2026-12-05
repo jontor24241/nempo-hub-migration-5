@@ -23,6 +23,12 @@ export async function legacyCss(css, filename = "style.css") {
     });
   }
   compatible.walkDecls((decl) => {
+    // The home-page team design is authoritative even when Vercel combines CSS chunks
+    // in a different order. Lock only this component's own declarations, not global CSS.
+    // The track's inline animation transform is intentionally not declared here.
+    if (decl.parent?.type === 'rule' && decl.parent.selector.includes('.nempo-creator-team')) {
+      decl.important = true;
+    }
     const fallback = decl.value.replace(/\b(\d*\.?\d+)(?:dvh|svh|lvh)\b/g, '$1vh')
       .replace(/\b(\d*\.?\d+)(?:dvw|svw|lvw)\b/g, '$1vw')
       .replace(/env\([^)]*\)/g, '0px');
