@@ -22,7 +22,7 @@ import { DashboardGgs } from "@/components/ggs-admin-dashboard";
 import { TransaksiGgs } from "@/components/ggs-admin-transaksi";
 import { StatusKaryawanGgs } from "@/components/ggs-admin-status";
 import { BagiHasilGgs } from "@/components/ggs-admin-bagi-hasil";
-import { statusAdminGgs, masukAdminGgs, keluarAdminGgs, muatCmsGgs, simpanCmsGgs } from "@/lib/ggs-admin.functions";
+import { statusAdminGgs, masukAdminGgs, keluarAdminGgs, muatCmsGgs, simpanCmsGgs, cekPenyimpananGgs } from "@/lib/ggs-admin.functions";
 import bawaanJadwal from "../../scripts/ggs-hair-studio/jadwal.json";
 import bawaanDiskon from "../../scripts/ggs-hair-studio/diskon.json";
 import { TEAM_GROUPS } from "../../scripts/ggs-hair-studio/team-data";
@@ -168,6 +168,7 @@ function EditorGgs() {
           </section>
         </nav>
         <div className="border-t border-white/10 p-3">
+          <StatusPenyimpanan />
           <div className="mb-2 flex items-center gap-3 rounded-lg bg-white/5 px-3 py-2.5">
             <div className="grid size-8 place-items-center rounded-full bg-(--ggs-aksen) text-[11px] font-bold text-white">A</div>
             <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold text-white">Admin GGS</p><p className="text-[10px] text-[#b5a48e]">Hanya selama browser terbuka</p></div>
@@ -468,5 +469,25 @@ function EditorLayanan({ awal, studio }: { awal: GgsLayanan; studio: Studio }) {
       </div>
       <TombolSimpan s={s} disabled={!berubah} onClick={() => s.m.mutate({ key: "layanan", data: { ...awal, [studio]: daftar } })} />
     </section>
+  );
+}
+
+function StatusPenyimpanan() {
+  const cek = useServerFn(cekPenyimpananGgs);
+  const q = useQuery({ queryKey: ["ggs-penyimpanan"], queryFn: () => cek() });
+  const d = q.data;
+  const nama = d?.jenis === "vercel" ? "Vercel Blob" : "Lovable Cloud";
+  const ok = d?.ok === true;
+  return (
+    <div data-testid="ggs-status-penyimpanan" className="mb-2 rounded-lg bg-white/5 px-3 py-2.5 text-[11px] text-[#d7cbbc]">
+      <div className="flex items-center gap-2">
+        <span className={`size-2 shrink-0 rounded-full ${q.isPending ? "bg-[#b5a48e]" : ok ? "bg-[#8cc6a2]" : "bg-[#e08a7a]"}`} />
+        <p className="min-w-0 flex-1 truncate font-semibold text-white">
+          {q.isPending ? "Memeriksa penyimpanan…" : ok ? `Penyimpanan: ${nama} tersambung` : `Penyimpanan ${nama} belum terbaca`}
+        </p>
+        <button type="button" onClick={() => q.refetch()} className="shrink-0 rounded px-1.5 py-0.5 text-[10px] hover:bg-white/10">Cek</button>
+      </div>
+      {ok && d && <p className="mt-1 text-[10px] text-[#b5a48e]">{d.pengaturan} pengaturan · {d.booking} booking · {d.penjualan} transaksi</p>}
+    </div>
   );
 }

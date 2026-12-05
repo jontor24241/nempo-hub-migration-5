@@ -364,3 +364,20 @@ export const pulihkanBackupGgs = createServerFn({ method: "POST" })
     }
     return { pengaturan: rows.length, transaksi: sales.length };
   });
+
+// Admin-only storage health check: which store answers after deploy and how many records it reads.
+export const cekPenyimpananGgs = createServerFn({ method: "GET" }).handler(async () => {
+  await wajibAdmin();
+  const { getGgsStore } = await import("./ggs-store.server");
+  const jenis = process.env["BLOB_READ_WRITE_TOKEN"] ? "vercel" as const : "cloud" as const;
+  try {
+    const store = await getGgsStore();
+    const [cms, sales] = await Promise.all([store.from("ggs_cms").select("*"), store.from("ggs_sales").select("*")]);
+    if (cms.error || sales.error) throw new Error("baca");
+    const rows = (cms.data ?? []) as { key: string }[];
+    const booking = rows.filter((r) => r.key.startsWith("booking")).length;
+    return { jenis, ok: true, pengaturan: rows.length - booking, booking, penjualan: (sales.data ?? []).length };
+  } catch {
+    return { jenis, ok: false, pengaturan: 0, booking: 0, penjualan: 0 };
+  }
+});
