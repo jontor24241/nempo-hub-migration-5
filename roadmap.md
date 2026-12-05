@@ -75,5 +75,5 @@
 - [x] Add private Vercel storage for GGS settings, bookings, transactions, and backups without the old database credentials.
 - [x] Keep existing Lovable Cloud data available; never overwrite it or silently store only on one device.
 - [x] Verified GGS login, booking save/read after reload, public settings privacy, and deletion on tablet and phone against Cloud; 203 GGS tests passed, including the Blob driver, backup-date handling, and public-booking rate limit.
-- [ ] Verify with a real Vercel Blob store: blocked until the owner creates and connects their private store; no credential is available here.
-- [ ] Connect the owner's Vercel storage and redeploy: owner confirmed no Blob store exists; create one private store in their Vercel project (requires their Vercel access).
+- [ ] Verify the owner's newly created Vercel Blob store after the owner finishes tidying the current preview data and redeploys; the preview data is the source to keep.
+- [x] Audited 38 public routes on preview and www.nempogarut.com, plus loaded-state rechecks, main admin/team sign-ins, and every GGS data menu. Preview pages and workspaces open without runtime errors; password gates are intentional. The live site still runs the old deployment and shows the removed GGS warning until redeploy. Content tables remain intentionally empty, while bundled GGS services/schedules are visible.
