@@ -55,7 +55,7 @@ fs.appendFileSync(
 /* /diskon page (patch-tab-diskon.mjs): every active discount at once, no auto-scroll. */
 .ggs-deals--page { min-height: 70vh; padding-top: 40px; padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
 .ggs-deals--page .ggs-deals__nav { display: none !important; }
-.ggs-deals__row--grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); overflow: visible; padding-right: 14px; }
+.ggs-deals__row--grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); overflow: visible; }
 .ggs-deals__row--grid .ggs-deal { flex: none; width: auto; }
 `,
 );

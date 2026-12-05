@@ -45,7 +45,7 @@ s = s.replace(fnAnchor, `function HomeDiscounts() {
     <section className="ggs-deals" ref={dealsRef} aria-labelledby="home-deals-title" data-testid="section-home-discounts">
       <div className="ggs-deals__head">
         <div className="ggs-deals__head-text">
-          {page ? <p className="clearer-kicker">PROMO BERLAKU</p> : <p className="ggs-deals__eyebrow"><TicketPercent aria-hidden="true" />{list.length} PROMO AKTIF</p>}
+          <p className="ggs-deals__eyebrow"><TicketPercent aria-hidden="true" />{list.length} PROMO AKTIF</p>
           <h2 id="home-deals-title">{page ? <>Diskon<br /><em>yang sedang aktif.</em></> : <>Diskon spesial <em>GGS.</em></>}</h2>
           <p>{page ? 'Penawaran spesial untuk perawatan favoritmu.' : 'Perawatan favorit, harga lebih hemat.'}</p>
         </div>
@@ -76,12 +76,12 @@ s = s.replace(fnAnchor, `function HomeDiscounts() {
               <strong className="ggs-deal__title">{deal.title}</strong>
               <span className="ggs-deal__price">{deal.normalPrice ? <s>{discountPrice(deal.normalPrice)}</s> : <small>Harga promo</small>} <b>{discountOfferPrice(deal)}</b></span>
               <span className="ggs-deal__terms">{deal.terms}</span>
-              <span className="ggs-deal__until">{!page && <CalendarDays aria-hidden="true" />}Berlaku s/d {discountEndLabel(deal.end)}</span>
+              <span className="ggs-deal__until"><CalendarDays aria-hidden="true" />Berlaku s/d {discountEndLabel(deal.end)}</span>
             </span>
             <span className="ggs-deal__stub" aria-hidden="true">
               <small>{discountIsPercent(deal) ? 'DISKON' : 'SPESIAL'}</small>
               <span className={discountIsPercent(deal) ? 'ggs-deal__pct' : 'ggs-deal__pct ggs-deal__pct--word'}>{deal.label}</span>
-              <small className="ggs-deal__cta">Booking {!page && <ArrowUpRight aria-hidden="true" />}</small>
+              <small className="ggs-deal__cta">Booking <ArrowUpRight aria-hidden="true" /></small>
             </span>
           </button>
         )))}
