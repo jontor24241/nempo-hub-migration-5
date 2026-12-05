@@ -126,7 +126,9 @@ ${responsiveMarker}
   .clearer-page .ggs-carousel-copy { width: 94%; padding: 24px; }
   .clearer-page .ggs-carousel-copy h1 { font-size: 34px; line-height: 1.04; letter-spacing: 0; }
   .clearer-page .ggs-carousel-eyebrow { white-space: normal; line-height: 1.5; letter-spacing: 0; }
-  .clearer-page .ggs-quick-menu-item { min-height: 88px; font-size: 10px; }
+  .clearer-page .ggs-quick-menu-item { min-height: 88px; font-size: 9px; line-height: 11px; letter-spacing: 0; gap: 5px; padding-inline: 2px; justify-content: flex-start; }
+  .clearer-page .ggs-quick-menu-item > span:last-child { width: 100%; min-height: 33px; line-height: 11px; letter-spacing: 0; white-space: normal; overflow-wrap: normal; }
+  .clearer-page .ggs-quick-menu-item > .ggs-quick-menu-icon { flex-shrink: 0; }
   .clearer-page .ggs-quick-menu-grid { gap: 8px; }
   .clearer-page .inner-page-hero { grid-template-columns: 1fr; }
   .clearer-page .inner-page-stamp { display: none; }
