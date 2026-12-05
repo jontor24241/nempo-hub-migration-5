@@ -1,0 +1,30 @@
+name: Setup database
+
+# Prepares the self-managed Supabase database (tables, access rules, storage folders, starting content).
+# Needs one repository secret: SUPABASE_DB_URL (Supabase > Connect > Session pooler connection string).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "database/external/**"
+      - "scripts/external-db/apply.sh"
+      - ".github/workflows/setup-database.yml"
+
+concurrency: setup-database
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply structure and starting content
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::warning::Secret SUPABASE_DB_URL is not set, so the database was not prepared."
+            exit 0
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          scripts/external-db/apply.sh

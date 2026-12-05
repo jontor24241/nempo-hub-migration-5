@@ -1,0 +1,103 @@
+{
+  "source": "github:nempocreative/remix-of-remix-of-remix-of-remix-of-remix-of-garut-migration-hub-5",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start v1 React 19 app (routes, components, pages, apps, assets, styles)",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Copy application source, assets, public files, and merge dependencies while preserving pinned TanStack versions"
+    },
+    {
+      "capability": "schema",
+      "source": "database/nempo-database.sql + drizzle/migrations/0000_restore_admin_grant_trigger.sql (24 tables)",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Apply schema and seed SQL to Lovable Cloud database after Cloud is enabled"
+    },
+    {
+      "capability": "records",
+      "source": "No external user/record export attached; bundled SQL content seeds exist in database/",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request CSV/JSON exports of existing production records and users from the user after preview"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "Supabase Auth + admin_allowlist + user_roles",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Migrate auth to Lovable Cloud; request user export after preview for existing accounts"
+    },
+    {
+      "capability": "authorization",
+      "source": "RLS policies, user_roles, admin_allowlist, requireSupabaseAuth",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Recreate RLS policies and role checks in Lovable Cloud"
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "Public/static assets in src/assets and public/; any Supabase Storage buckets",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Copy bundled static assets; verify storage buckets if any"
+    },
+    {
+      "capability": "external_providers",
+      "source": "@lovable.dev/ai-gateway",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "Install @lovable.dev/ai-gateway and preserve existing AI Gateway integration"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "src/routes/api/* (public, ggs, backup, $)",
+      "outcome": "preserve",
+      "status": "in_progress",
+      "next_action": "Copy API routes and verify they work with Lovable Cloud"
+    },
+    {
+      "capability": "callbacks",
+      "source": "None detected beyond auth",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "None detected",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "None detected",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "VITE_MAINTENANCE_MODE (optional)",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "No private third-party secrets required"
+    },
+    {
+      "capability": "cutover",
+      "source": "Domain / preview cutover",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Publish app after verification and data import"
+    },
+    {
+      "capability": "verification",
+      "source": "Build, routes, runtime, DB read/write",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Verify build-errors.log, key routes, and database queries"
+    }
+  ]
+}

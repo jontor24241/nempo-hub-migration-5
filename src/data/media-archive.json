@@ -1,0 +1,218 @@
+[
+  {
+    "pointer": "src/assets/home-thumbs/temu-tarung-instagram.webp.asset.json",
+    "filename": "temu-tarung-instagram-thumb.webp",
+    "source_url": "/__l5e/assets-v1/7a428448-3bca-4522-96bb-0735674e95c8/temu-tarung-instagram.webp",
+    "url": "/__l5e/assets-v1/7a428448-3bca-4522-96bb-0735674e95c8/temu-tarung-instagram.webp",
+    "size": 50130,
+    "content_type": "image/webp",
+    "sha256": "9a07bd30fb228f27809795f101a84ee5dce19e05e38845c25fd73d1283f5c686"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-basecamp.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-basecamp.jpg",
+    "source_url": "/__l5e/assets-v1/262440cd-d502-4cfa-ad50-2d9107b32c36/kalamuda-kegiatan-basecamp.jpg",
+    "url": "/__l5e/assets-v1/262440cd-d502-4cfa-ad50-2d9107b32c36/kalamuda-kegiatan-basecamp.jpg",
+    "size": 213889,
+    "content_type": "image/jpeg",
+    "sha256": "864dfc215a7efefc9bd6c7f36fd46cc9873c6cdf54c477eb51bf4fbd39093c51"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-good-story-cafe.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-good-story-cafe.jpg",
+    "source_url": "/__l5e/assets-v1/9ddb47eb-c280-4ce8-a5a8-a4c36caa0f77/kalamuda-kegiatan-good-story-cafe.jpg",
+    "url": "/__l5e/assets-v1/9ddb47eb-c280-4ce8-a5a8-a4c36caa0f77/kalamuda-kegiatan-good-story-cafe.jpg",
+    "size": 244532,
+    "content_type": "image/jpeg",
+    "sha256": "58aa35194db77bf081e2ab75a3e1ed537e5c5e662736ae391984db73dbb9a0ce"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-hunting-foto.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-hunting-foto.jpg",
+    "source_url": "/__l5e/assets-v1/27d35fa3-c684-4364-816b-c5905a57ccd0/kalamuda-kegiatan-hunting-foto.jpg",
+    "url": "/__l5e/assets-v1/27d35fa3-c684-4364-816b-c5905a57ccd0/kalamuda-kegiatan-hunting-foto.jpg",
+    "size": 204257,
+    "content_type": "image/jpeg",
+    "sha256": "634257e01e701273cadc74b96128f4d1a696b37d9e807c07a579da518d7bc66d"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-nongkrong-outdoor.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-nongkrong-outdoor.jpg",
+    "source_url": "/__l5e/assets-v1/7a7a15ff-68a0-49c6-a8eb-c11bc95dbe47/kalamuda-kegiatan-nongkrong-outdoor.jpg",
+    "url": "/__l5e/assets-v1/7a7a15ff-68a0-49c6-a8eb-c11bc95dbe47/kalamuda-kegiatan-nongkrong-outdoor.jpg",
+    "size": 229287,
+    "content_type": "image/jpeg",
+    "sha256": "94595001d7e8adef3ea24e0e3836ba5baa0d281aba29bd2adfabe3f91a2c751c"
+  },
+  {
+    "pointer": "src/assets/lomba/jaipong-keser-bojong.mp3.asset.json",
+    "filename": "jaipong-keser-bojong.mp3",
+    "source_url": "/__l5e/assets-v1/517a401c-2719-4580-bb45-441a6d397963/jaipong-keser-bojong.mp3",
+    "url": "/__l5e/assets-v1/517a401c-2719-4580-bb45-441a6d397963/jaipong-keser-bojong.mp3",
+    "size": 6833258,
+    "content_type": "audio/mpeg",
+    "sha256": "03b74884d72c34d2d076e9c473d988b4c60e06d521918a0a42698478ad7343f9"
+  },
+  {
+    "pointer": "src/assets/pahlawan-bumi.webp.asset.json",
+    "filename": "pahlawan-bumi.webp",
+    "source_url": "/__l5e/assets-v1/b13c098e-2f0a-4e61-a16b-a5173acbb970/pahlawan-bumi.webp",
+    "url": "/__l5e/assets-v1/b13c098e-2f0a-4e61-a16b-a5173acbb970/pahlawan-bumi.webp",
+    "size": 337378,
+    "content_type": "image/webp",
+    "sha256": "9b66b1d0fd10767e32409dc48e347c0abd7d933eb20249d395faa7169bfdd9b8"
+  },
+  {
+    "pointer": "src/assets/raksa-pelajar-poster.webp.asset.json",
+    "filename": "raksa-pelajar-poster.webp",
+    "source_url": "/__l5e/assets-v1/997caf57-f870-4611-9196-0d2203cdeb24/raksa-pelajar-poster.webp",
+    "url": "/__l5e/assets-v1/997caf57-f870-4611-9196-0d2203cdeb24/raksa-pelajar-poster.webp",
+    "size": 364596,
+    "content_type": "image/webp",
+    "sha256": "463aff3af5a1bcbbf3e607d509d08ba8d4a36a3e9e9714746547fb63d8ee123e"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-buku.webp.asset.json",
+    "filename": "raksa-produk-buku.webp",
+    "source_url": "/__l5e/assets-v1/680c5b2a-a701-45a1-8179-fa15e6847768/raksa-produk-buku.webp",
+    "url": "/__l5e/assets-v1/680c5b2a-a701-45a1-8179-fa15e6847768/raksa-produk-buku.webp",
+    "size": 59558,
+    "content_type": "image/webp",
+    "sha256": "cc9e97e8b08e8e3cb3da72a7b84bc2be8030040c7961ebfb19ef9405c2389139"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-kompos.webp.asset.json",
+    "filename": "raksa-produk-kompos.webp",
+    "source_url": "/__l5e/assets-v1/8286abfa-e635-4f52-80cc-7a662f32e992/raksa-produk-kompos.webp",
+    "url": "/__l5e/assets-v1/8286abfa-e635-4f52-80cc-7a662f32e992/raksa-produk-kompos.webp",
+    "size": 34722,
+    "content_type": "image/webp",
+    "sha256": "50e8c76fe6015ffcc82cec3caaba0ff2c2735bb834a29934155c36cf1d862bf9"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-kursi.webp.asset.json",
+    "filename": "raksa-produk-kursi.webp",
+    "source_url": "/__l5e/assets-v1/cdd75133-aaa3-48da-b15a-67049e5e6c4c/raksa-produk-kursi.webp",
+    "url": "/__l5e/assets-v1/cdd75133-aaa3-48da-b15a-67049e5e6c4c/raksa-produk-kursi.webp",
+    "size": 68896,
+    "content_type": "image/webp",
+    "sha256": "88bc31799c76fdcd6a4deabd077a6e46ed1d57d75256e2b0080c10f54b4a0787"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-pot.webp.asset.json",
+    "filename": "raksa-produk-pot.webp",
+    "source_url": "/__l5e/assets-v1/07b6c42c-cd9e-45b6-ab47-a53b8e74b1f6/raksa-produk-pot.webp",
+    "url": "/__l5e/assets-v1/07b6c42c-cd9e-45b6-ab47-a53b8e74b1f6/raksa-produk-pot.webp",
+    "size": 37774,
+    "content_type": "image/webp",
+    "sha256": "b77f7ce3fd92a3a354ec8c75ac299776d89885b01ba66ecb936a0816fe59261c"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-tas.webp.asset.json",
+    "filename": "raksa-produk-tas.webp",
+    "source_url": "/__l5e/assets-v1/b65df843-e8e3-4bf5-a6dd-c128cce9c04c/raksa-produk-tas.webp",
+    "url": "/__l5e/assets-v1/b65df843-e8e3-4bf5-a6dd-c128cce9c04c/raksa-produk-tas.webp",
+    "size": 82098,
+    "content_type": "image/webp",
+    "sha256": "22eb5a37b430da376ff2e1ae00c70c70bdd87469024401c70f377766fc1b71ce"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-tatakan.webp.asset.json",
+    "filename": "raksa-produk-tatakan.webp",
+    "source_url": "/__l5e/assets-v1/a3a3eb71-980f-412b-8367-33d1681fd890/raksa-produk-tatakan.webp",
+    "url": "/__l5e/assets-v1/a3a3eb71-980f-412b-8367-33d1681fd890/raksa-produk-tatakan.webp",
+    "size": 36828,
+    "content_type": "image/webp",
+    "sha256": "6660fba02141fd426eced0ac83ee6e4588d92775f70be12acc24696064a09877"
+  },
+  {
+    "pointer": "src/assets/tahun-baru-busana-gambyong.webp.asset.json",
+    "filename": "tahun-baru-busana-gambyong.webp",
+    "source_url": "/__l5e/assets-v1/08309143-8e1f-4e0b-812b-bb83377c3d21/tahun-baru-busana-gambyong.webp",
+    "url": "/__l5e/assets-v1/08309143-8e1f-4e0b-812b-bb83377c3d21/tahun-baru-busana-gambyong.webp",
+    "size": 138792,
+    "content_type": "image/webp",
+    "sha256": "a661cad8c53de22363990629fa751ff3d9644bcf199983108932404ebf56c8ff"
+  },
+  {
+    "pointer": "src/assets/tahun-baru-busana-pendet.webp.asset.json",
+    "filename": "tahun-baru-busana-pendet.webp",
+    "source_url": "/__l5e/assets-v1/aa0b84a0-d2b5-453a-ac9b-bbda5520107d/tahun-baru-busana-pendet.webp",
+    "url": "/__l5e/assets-v1/aa0b84a0-d2b5-453a-ac9b-bbda5520107d/tahun-baru-busana-pendet.webp",
+    "size": 158638,
+    "content_type": "image/webp",
+    "sha256": "4713f60f9a8e713e74f7f4937a6669ff7946f8db8d650f9ea0360f70dea92a4e"
+  },
+  {
+    "pointer": "src/assets/tahun-baru-busana-sajojo.webp.asset.json",
+    "filename": "tahun-baru-busana-sajojo.webp",
+    "source_url": "/__l5e/assets-v1/bd4a562c-840b-4722-ab82-752493346642/tahun-baru-busana-sajojo.webp",
+    "url": "/__l5e/assets-v1/bd4a562c-840b-4722-ab82-752493346642/tahun-baru-busana-sajojo.webp",
+    "size": 197880,
+    "content_type": "image/webp",
+    "sha256": "f0655dceb384c574889f64b7e6ff4452e013a23fb8826bf8d78848c0e8d3128d"
+  },
+  {
+    "pointer": "src/assets/tahun-baru-penutup-penari.jpeg.asset.json",
+    "filename": "tahun-baru-penutup-penari.jpeg",
+    "source_url": "/__l5e/assets-v1/b9ed100b-5cae-48fa-bc3e-80e86daadd71/tahun-baru-penutup-penari.jpeg",
+    "url": "/__l5e/assets-v1/b9ed100b-5cae-48fa-bc3e-80e86daadd71/tahun-baru-penutup-penari.jpeg",
+    "size": 226438,
+    "content_type": "image/jpeg",
+    "sha256": "d62714695b205151122ebe773a376f44865f46092e09c8d661f598d1845cb38f"
+  },
+  {
+    "pointer": "src/assets/tahun-baru-sampul-penari.webp.asset.json",
+    "filename": "tahun-baru-sampul-penari.webp",
+    "source_url": "/__l5e/assets-v1/9f3e0f3b-9c05-4c4a-966d-d7e3e69f665e/tahun-baru-sampul-penari.webp",
+    "url": "/__l5e/assets-v1/9f3e0f3b-9c05-4c4a-966d-d7e3e69f665e/tahun-baru-sampul-penari.webp",
+    "size": 158668,
+    "content_type": "image/webp",
+    "sha256": "7544a706d97d71e1c0fc25f59c4ea6b12184ecca114d898fdfadf25536d56ed7"
+  },
+  {
+    "pointer": "src/assets/temu-tarung-instagram.webp.asset.json",
+    "filename": "temu-tarung-instagram.webp",
+    "source_url": "/__l5e/assets-v1/c1a863c9-65b6-4f9c-ae97-f0da3801746c/temu-tarung-instagram.webp",
+    "url": "/__l5e/assets-v1/c1a863c9-65b6-4f9c-ae97-f0da3801746c/temu-tarung-instagram.webp",
+    "size": 189904,
+    "content_type": "image/webp",
+    "sha256": "a70c5acf3a84786d52b8b660228714a205ffbb7867df90e81215dd7ad3ccb5dc"
+  },
+  {
+    "pointer": "src/assets/videos/kala-muda-welcome-hd.mp4.asset.json",
+    "filename": "kala-muda-welcome-hd.mp4",
+    "source_url": "/__l5e/assets-v1/2233ef2b-4cf6-4169-aadf-23ff2685ca56/kala-muda-welcome-hd.mp4",
+    "url": "/__l5e/assets-v1/2233ef2b-4cf6-4169-aadf-23ff2685ca56/kala-muda-welcome-hd.mp4",
+    "size": 2040582,
+    "content_type": "video/mp4",
+    "sha256": "6034886f332dad1c9d819c263fc059d667aaa07da29b06bca809bbdcc68e3681"
+  },
+  {
+    "pointer": "src/assets/videos/kala-muda-welcome-poster.webp.asset.json",
+    "filename": "kala-muda-welcome-poster.webp",
+    "source_url": "/__l5e/assets-v1/90a267f4-25f2-45ef-be46-12a17333a9ea/kala-muda-welcome-poster.webp",
+    "url": "/__l5e/assets-v1/90a267f4-25f2-45ef-be46-12a17333a9ea/kala-muda-welcome-poster.webp",
+    "size": 186860,
+    "content_type": "image/webp",
+    "sha256": "082465e2b20b961f856dc03f370bea0a66b9a97cac1622e0e559623861d72135"
+  },
+  {
+    "pointer": "src/assets/videos/nail-art-teteh-motor-poster.webp.asset.json",
+    "filename": "nail-art-teteh-motor-poster.webp",
+    "source_url": "/__l5e/assets-v1/1be97944-32ca-4f93-912b-9eb8283fdd53/nail-art-teteh-motor-poster.webp",
+    "url": "/__l5e/assets-v1/1be97944-32ca-4f93-912b-9eb8283fdd53/nail-art-teteh-motor-poster.webp",
+    "size": 95078,
+    "content_type": "image/webp",
+    "sha256": "e831d77a582d4527ca0dd236a2ff9230c409f71e59dcf967955138870abc9bc1"
+  },
+  {
+    "pointer": "src/assets/videos/nail-art-teteh-motor.mp4.asset.json",
+    "filename": "nail-art-teteh-motor.mp4",
+    "source_url": "/__l5e/assets-v1/ff09f860-8787-4f6e-846f-5555e6a9579a/nail-art-teteh-motor.mp4",
+    "url": "/__l5e/assets-v1/ff09f860-8787-4f6e-846f-5555e6a9579a/nail-art-teteh-motor.mp4",
+    "size": 1505939,
+    "content_type": "video/mp4",
+    "sha256": "cfa51d6a43b8e63799eb67b25580fcd10c9d5c8157d5734b49d4a4a825f785d7"
+  }
+]

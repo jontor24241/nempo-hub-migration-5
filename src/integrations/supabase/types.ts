@@ -1,0 +1,2185 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "17.1"
+  }
+  public: {
+    Tables: {
+      admin_allowlist: {
+        Row: {
+          created_at: string
+          email: string
+          note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          note?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          note?: string | null
+        }
+        Relationships: []
+      }
+      banners: {
+        Row: {
+          accent: string | null
+          active: boolean | null
+          btn_text: string | null
+          builtin_key: string | null
+          category: string | null
+          created_at: string | null
+          description: string | null
+          id: number
+          image: string | null
+          link: string | null
+          sort_order: number | null
+          subtitle: string | null
+          title: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          accent?: string | null
+          active?: boolean | null
+          btn_text?: string | null
+          builtin_key?: string | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: number
+          image?: string | null
+          link?: string | null
+          sort_order?: number | null
+          subtitle?: string | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          accent?: string | null
+          active?: boolean | null
+          btn_text?: string | null
+          builtin_key?: string | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: number
+          image?: string | null
+          link?: string | null
+          sort_order?: number | null
+          subtitle?: string | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      berita: {
+        Row: {
+          active: boolean | null
+          author: string | null
+          category: string | null
+          content: string | null
+          created_at: string | null
+          event_date: string | null
+          featured: boolean | null
+          id: number
+          image: string | null
+          location: string | null
+          photo_source: string | null
+          published_at: string | null
+          slug: string | null
+          source_name: string | null
+          source_url: string | null
+          status: string | null
+          submitter_email: string | null
+          submitter_name: string | null
+          summary: string | null
+          title: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          author?: string | null
+          category?: string | null
+          content?: string | null
+          created_at?: string | null
+          event_date?: string | null
+          featured?: boolean | null
+          id?: number
+          image?: string | null
+          location?: string | null
+          photo_source?: string | null
+          published_at?: string | null
+          slug?: string | null
+          source_name?: string | null
+          source_url?: string | null
+          status?: string | null
+          submitter_email?: string | null
+          submitter_name?: string | null
+          summary?: string | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          author?: string | null
+          category?: string | null
+          content?: string | null
+          created_at?: string | null
+          event_date?: string | null
+          featured?: boolean | null
+          id?: number
+          image?: string | null
+          location?: string | null
+          photo_source?: string | null
+          published_at?: string | null
+          slug?: string | null
+          source_name?: string | null
+          source_url?: string | null
+          status?: string | null
+          submitter_email?: string | null
+          submitter_name?: string | null
+          summary?: string | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      community_applications: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          hobby: string | null
+          id: number
+          interest: string
+          origin_name: string | null
+          origin_type: string | null
+          reason: string | null
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          hobby?: string | null
+          id?: number
+          interest: string
+          origin_name?: string | null
+          origin_type?: string | null
+          reason?: string | null
+          whatsapp: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          hobby?: string | null
+          id?: number
+          interest?: string
+          origin_name?: string | null
+          origin_type?: string | null
+          reason?: string | null
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      digital_services: {
+        Row: {
+          active: boolean | null
+          category: string | null
+          created_at: string | null
+          description: string | null
+          featured: boolean | null
+          id: number
+          image: string | null
+          price: number | null
+          title: string | null
+          updated_at: string | null
+          whatsapp: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          featured?: boolean | null
+          id?: number
+          image?: string | null
+          price?: number | null
+          title?: string | null
+          updated_at?: string | null
+          whatsapp?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          featured?: boolean | null
+          id?: number
+          image?: string | null
+          price?: number | null
+          title?: string | null
+          updated_at?: string | null
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
+      donasi_bibit: {
+        Row: {
+          catatan: string | null
+          catatan_tim: string | null
+          created_at: string | null
+          dibuat: string
+          diperbarui: string
+          id: number
+          jenis_bibit: string
+          jumlah: number
+          kode: string
+          lokasi_tanam: string | null
+          nama: string
+          status: string
+          updated_at: string | null
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          catatan?: string | null
+          catatan_tim?: string | null
+          created_at?: string | null
+          dibuat?: string
+          diperbarui?: string
+          id?: number
+          jenis_bibit: string
+          jumlah?: number
+          kode: string
+          lokasi_tanam?: string | null
+          nama: string
+          status?: string
+          updated_at?: string | null
+          whatsapp: string
+        }
+        Update: {
+          catatan?: string | null
+          catatan_tim?: string | null
+          created_at?: string | null
+          dibuat?: string
+          diperbarui?: string
+          id?: number
+          jenis_bibit?: string
+          jumlah?: number
+          kode?: string
+          lokasi_tanam?: string | null
+          nama?: string
+          status?: string
+          updated_at?: string | null
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      event_tickets: {
+        Row: {
+          active: boolean | null
+          created_at: string | null
+          description: string | null
+          event_id: number | null
+          id: number
+          name: string | null
+          price: number | null
+          quota: number | null
+          sale_end: string | null
+          sale_start: string | null
+          sold: number | null
+          sort_order: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          created_at?: string | null
+          description?: string | null
+          event_id?: number | null
+          id?: number
+          name?: string | null
+          price?: number | null
+          quota?: number | null
+          sale_end?: string | null
+          sale_start?: string | null
+          sold?: number | null
+          sort_order?: number | null
+        }
+        Update: {
+          active?: boolean | null
+          created_at?: string | null
+          description?: string | null
+          event_id?: number | null
+          id?: number
+          name?: string | null
+          price?: number | null
+          quota?: number | null
+          sale_end?: string | null
+          sale_start?: string | null
+          sold?: number | null
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_tickets_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      events: {
+        Row: {
+          active: boolean | null
+          allow_voucher: boolean | null
+          banner_image: string | null
+          category: string | null
+          created_at: string | null
+          crew_active: boolean | null
+          date: string | null
+          date_end: string | null
+          description: string | null
+          featured: boolean | null
+          guest_stars: Json | null
+          id: number
+          image: string | null
+          location: string | null
+          maps_url: string | null
+          menu_items: Json | null
+          name: string | null
+          organizer: string | null
+          organizer_ig: string | null
+          payment_info: Json | null
+          price: number | null
+          prohibited_items: Json | null
+          rundown: Json | null
+          service_fee_percent: number | null
+          slug: string | null
+          time_end: string | null
+          time_start: string | null
+          title: string | null
+          transportation_info: Json | null
+          updated_at: string | null
+          visitors: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          allow_voucher?: boolean | null
+          banner_image?: string | null
+          category?: string | null
+          created_at?: string | null
+          crew_active?: boolean | null
+          date?: string | null
+          date_end?: string | null
+          description?: string | null
+          featured?: boolean | null
+          guest_stars?: Json | null
+          id?: number
+          image?: string | null
+          location?: string | null
+          maps_url?: string | null
+          menu_items?: Json | null
+          name?: string | null
+          organizer?: string | null
+          organizer_ig?: string | null
+          payment_info?: Json | null
+          price?: number | null
+          prohibited_items?: Json | null
+          rundown?: Json | null
+          service_fee_percent?: number | null
+          slug?: string | null
+          time_end?: string | null
+          time_start?: string | null
+          title?: string | null
+          transportation_info?: Json | null
+          updated_at?: string | null
+          visitors?: number | null
+        }
+        Update: {
+          active?: boolean | null
+          allow_voucher?: boolean | null
+          banner_image?: string | null
+          category?: string | null
+          created_at?: string | null
+          crew_active?: boolean | null
+          date?: string | null
+          date_end?: string | null
+          description?: string | null
+          featured?: boolean | null
+          guest_stars?: Json | null
+          id?: number
+          image?: string | null
+          location?: string | null
+          maps_url?: string | null
+          menu_items?: Json | null
+          name?: string | null
+          organizer?: string | null
+          organizer_ig?: string | null
+          payment_info?: Json | null
+          price?: number | null
+          prohibited_items?: Json | null
+          rundown?: Json | null
+          service_fee_percent?: number | null
+          slug?: string | null
+          time_end?: string | null
+          time_start?: string | null
+          title?: string | null
+          transportation_info?: Json | null
+          updated_at?: string | null
+          visitors?: number | null
+        }
+        Relationships: []
+      }
+      ggs_booking_hits: {
+        Row: {
+          created_at: string
+          id: string
+          ip_hash: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          ip_hash?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip_hash?: string | null
+        }
+        Relationships: []
+      }
+      ggs_cms: {
+        Row: {
+          data: NonNullable<Json>
+          id: number
+          key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          data: NonNullable<Json>
+          id?: number
+          key: string
+          updated_at?: string
+        }
+        Update: {
+          data?: NonNullable<Json>
+          id?: number
+          key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ggs_sales: {
+        Row: {
+          created_at: string
+          customer: string
+          customer_wa: string
+          discount_id: string | null
+          id: string
+          items: NonNullable<Json>
+          note: string
+          paid: number
+          payment: string
+          share_amount: number
+          share_type: string
+          share_value: number
+          staff_id: string
+          studio: string
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer?: string
+          customer_wa?: string
+          discount_id?: string | null
+          id?: string
+          items: NonNullable<Json>
+          note?: string
+          paid: number
+          payment: string
+          share_amount?: number
+          share_type?: string
+          share_value?: number
+          staff_id?: string
+          studio: string
+          total: number
+        }
+        Update: {
+          created_at?: string
+          customer?: string
+          customer_wa?: string
+          discount_id?: string | null
+          id?: string
+          items?: NonNullable<Json>
+          note?: string
+          paid?: number
+          payment?: string
+          share_amount?: number
+          share_type?: string
+          share_value?: number
+          staff_id?: string
+          studio?: string
+          total?: number
+        }
+        Relationships: []
+      }
+      influencers: {
+        Row: {
+          active: boolean | null
+          bio: string | null
+          color: string | null
+          color2: string | null
+          created_at: string | null
+          handle: string | null
+          id: number
+          instagram: string | null
+          location: string | null
+          name: string | null
+          niches: string[] | null
+          photos: string[] | null
+          rate: string | null
+          rating: number | null
+          sort_order: number | null
+          tiktok: string | null
+          updated_at: string | null
+          verified: boolean | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          bio?: string | null
+          color?: string | null
+          color2?: string | null
+          created_at?: string | null
+          handle?: string | null
+          id?: number
+          instagram?: string | null
+          location?: string | null
+          name?: string | null
+          niches?: string[] | null
+          photos?: string[] | null
+          rate?: string | null
+          rating?: number | null
+          sort_order?: number | null
+          tiktok?: string | null
+          updated_at?: string | null
+          verified?: boolean | null
+        }
+        Update: {
+          active?: boolean | null
+          bio?: string | null
+          color?: string | null
+          color2?: string | null
+          created_at?: string | null
+          handle?: string | null
+          id?: number
+          instagram?: string | null
+          location?: string | null
+          name?: string | null
+          niches?: string[] | null
+          photos?: string[] | null
+          rate?: string | null
+          rating?: number | null
+          sort_order?: number | null
+          tiktok?: string | null
+          updated_at?: string | null
+          verified?: boolean | null
+        }
+        Relationships: []
+      }
+      kamus_sunda: {
+        Row: {
+          active: boolean | null
+          category: string | null
+          created_at: string | null
+          example: string | null
+          id: number
+          indonesia: string | null
+          latin: string | null
+          level: string | null
+          sunda: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          example?: string | null
+          id?: number
+          indonesia?: string | null
+          latin?: string | null
+          level?: string | null
+          sunda?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          example?: string | null
+          id?: number
+          indonesia?: string | null
+          latin?: string | null
+          level?: string | null
+          sunda?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      kuliner: {
+        Row: {
+          active: boolean | null
+          category: string | null
+          created_at: string | null
+          description: string | null
+          facilities: string | null
+          featured: boolean | null
+          google_maps_url: string | null
+          hours: string | null
+          id: number
+          image: string | null
+          instagram: string | null
+          location: string | null
+          maps_embed_url: string | null
+          name: string | null
+          phone: string | null
+          photos: string | null
+          price_range: string | null
+          rating: number | null
+          reservasi_enabled: boolean | null
+          slug: string | null
+          updated_at: string | null
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          facilities?: string | null
+          featured?: boolean | null
+          google_maps_url?: string | null
+          hours?: string | null
+          id?: number
+          image?: string | null
+          instagram?: string | null
+          location?: string | null
+          maps_embed_url?: string | null
+          name?: string | null
+          phone?: string | null
+          photos?: string | null
+          price_range?: string | null
+          rating?: number | null
+          reservasi_enabled?: boolean | null
+          slug?: string | null
+          updated_at?: string | null
+          website?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          facilities?: string | null
+          featured?: boolean | null
+          google_maps_url?: string | null
+          hours?: string | null
+          id?: number
+          image?: string | null
+          instagram?: string | null
+          location?: string | null
+          maps_embed_url?: string | null
+          name?: string | null
+          phone?: string | null
+          photos?: string | null
+          price_range?: string | null
+          rating?: number | null
+          reservasi_enabled?: boolean | null
+          slug?: string | null
+          updated_at?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
+      lomba_pendaftaran: {
+        Row: {
+          alamat: string
+          asal: string | null
+          biaya: number
+          catatan: string | null
+          created_at: string
+          foto_mime: string
+          foto_path: string
+          gelombang: number
+          id: number
+          kategori: string
+          lomba_slug: string
+          musik_mime: string
+          musik_nama: string
+          musik_path: string
+          nama_lengkap: string
+          status: string
+          updated_at: string
+          usia: number
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          alamat: string
+          asal?: string | null
+          biaya: number
+          catatan?: string | null
+          created_at?: string
+          foto_mime: string
+          foto_path: string
+          gelombang: number
+          id?: number
+          kategori: string
+          lomba_slug: string
+          musik_mime: string
+          musik_nama: string
+          musik_path: string
+          nama_lengkap: string
+          status?: string
+          updated_at?: string
+          usia: number
+          whatsapp: string
+        }
+        Update: {
+          alamat?: string
+          asal?: string | null
+          biaya?: number
+          catatan?: string | null
+          created_at?: string
+          foto_mime?: string
+          foto_path?: string
+          gelombang?: number
+          id?: number
+          kategori?: string
+          lomba_slug?: string
+          musik_mime?: string
+          musik_nama?: string
+          musik_path?: string
+          nama_lengkap?: string
+          status?: string
+          updated_at?: string
+          usia?: number
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      media_archive: {
+        Row: {
+          id: string
+          manifest: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          manifest: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          manifest?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      page_content: {
+        Row: {
+          data: NonNullable<Json>
+          key: string
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          key: string
+          updated_at?: string | null
+        }
+        Update: {
+          data?: NonNullable<Json>
+          key?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      partners: {
+        Row: {
+          active: boolean | null
+          color: string | null
+          created_at: string | null
+          id: number
+          name: string | null
+          sort_order: number | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          color?: string | null
+          created_at?: string | null
+          id?: number
+          name?: string | null
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          color?: string | null
+          created_at?: string | null
+          id?: number
+          name?: string | null
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      partnership_proposals: {
+        Row: {
+          brand_category: string
+          brand_name: string
+          budget_range: string | null
+          collaboration_types: string
+          contact_name: string
+          created_at: string
+          email: string
+          id: number
+          message: string | null
+          status: string
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_category: string
+          brand_name: string
+          budget_range?: string | null
+          collaboration_types: string
+          contact_name: string
+          created_at?: string
+          email: string
+          id?: number
+          message?: string | null
+          status?: string
+          whatsapp: string
+        }
+        Update: {
+          brand_category?: string
+          brand_name?: string
+          budget_range?: string | null
+          collaboration_types?: string
+          contact_name?: string
+          created_at?: string
+          email?: string
+          id?: number
+          message?: string | null
+          status?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      penginapan: {
+        Row: {
+          active: boolean | null
+          amenities: string[] | null
+          booking_enabled: boolean | null
+          category: string | null
+          created_at: string | null
+          description: string | null
+          featured: boolean | null
+          id: number
+          image: string | null
+          instagram: string | null
+          location: string | null
+          name: string | null
+          price_per_night: number | null
+          rating: number | null
+          slug: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          amenities?: string[] | null
+          booking_enabled?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          featured?: boolean | null
+          id?: number
+          image?: string | null
+          instagram?: string | null
+          location?: string | null
+          name?: string | null
+          price_per_night?: number | null
+          rating?: number | null
+          slug?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          amenities?: string[] | null
+          booking_enabled?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          featured?: boolean | null
+          id?: number
+          image?: string | null
+          instagram?: string | null
+          location?: string | null
+          name?: string | null
+          price_per_night?: number | null
+          rating?: number | null
+          slug?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      perlombaan: {
+        Row: {
+          active: boolean | null
+          category: string | null
+          created_at: string | null
+          date: string | null
+          description: string | null
+          featured: boolean | null
+          fee: number | null
+          id: number
+          image: string | null
+          location: string | null
+          max_peserta: number | null
+          name: string | null
+          organizer: string | null
+          prize: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          date?: string | null
+          description?: string | null
+          featured?: boolean | null
+          fee?: number | null
+          id?: number
+          image?: string | null
+          location?: string | null
+          max_peserta?: number | null
+          name?: string | null
+          organizer?: string | null
+          prize?: number | null
+        }
+        Update: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          date?: string | null
+          description?: string | null
+          featured?: boolean | null
+          fee?: number | null
+          id?: number
+          image?: string | null
+          location?: string | null
+          max_peserta?: number | null
+          name?: string | null
+          organizer?: string | null
+          prize?: number | null
+        }
+        Relationships: []
+      }
+      portfolio_events: {
+        Row: {
+          active: boolean
+          badge: string
+          builtin_poster: string | null
+          category: string
+          created_at: string | null
+          end_date: string | null
+          id: number
+          image_url: string | null
+          link: string | null
+          location: string
+          name: string
+          slug: string
+          start_date: string
+          thumb_url: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          badge?: string
+          builtin_poster?: string | null
+          category?: string
+          created_at?: string | null
+          end_date?: string | null
+          id?: number
+          image_url?: string | null
+          link?: string | null
+          location?: string
+          name: string
+          slug: string
+          start_date: string
+          thumb_url?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          active?: boolean
+          badge?: string
+          builtin_poster?: string | null
+          category?: string
+          created_at?: string | null
+          end_date?: string | null
+          id?: number
+          image_url?: string | null
+          link?: string | null
+          location?: string
+          name?: string
+          slug?: string
+          start_date?: string
+          thumb_url?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      price_list: {
+        Row: {
+          active: boolean | null
+          category: string | null
+          created_at: string | null
+          description: string | null
+          id: number
+          item: string | null
+          price: number | null
+          sort_order: number | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: number
+          item?: string | null
+          price?: number | null
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: number
+          item?: string | null
+          price?: number | null
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          display_name: string
+          id: string
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          display_name: string
+          id: string
+          username: string
+        }
+        Update: {
+          created_at?: string | null
+          display_name?: string
+          id?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      promo_banners: {
+        Row: {
+          active: boolean | null
+          created_at: string | null
+          id: number
+          image: string | null
+          link: string | null
+          sort_order: number | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          created_at?: string | null
+          id?: number
+          image?: string | null
+          link?: string | null
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          created_at?: string | null
+          id?: number
+          image?: string | null
+          link?: string | null
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      raksa_titik_sampah: {
+        Row: {
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+        }
+        Update: {
+          id?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          key: string
+          updated_at: string | null
+          value: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string | null
+          value?: string | null
+        }
+        Update: {
+          key?: string
+          updated_at?: string | null
+          value?: string | null
+        }
+        Relationships: []
+      }
+      talents: {
+        Row: {
+          active: boolean | null
+          bio: string | null
+          category: string | null
+          created_at: string | null
+          featured: boolean | null
+          id: number
+          instagram: string | null
+          name: string | null
+          photo: string | null
+          role: string | null
+          sort_order: number | null
+          tagline: string | null
+          tags: string[] | null
+          updated_at: string | null
+          verified: boolean | null
+          wa: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          bio?: string | null
+          category?: string | null
+          created_at?: string | null
+          featured?: boolean | null
+          id?: number
+          instagram?: string | null
+          name?: string | null
+          photo?: string | null
+          role?: string | null
+          sort_order?: number | null
+          tagline?: string | null
+          tags?: string[] | null
+          updated_at?: string | null
+          verified?: boolean | null
+          wa?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          bio?: string | null
+          category?: string | null
+          created_at?: string | null
+          featured?: boolean | null
+          id?: number
+          instagram?: string | null
+          name?: string | null
+          photo?: string | null
+          role?: string | null
+          sort_order?: number | null
+          tagline?: string | null
+          tags?: string[] | null
+          updated_at?: string | null
+          verified?: boolean | null
+          wa?: string | null
+        }
+        Relationships: []
+      }
+      team_access_roles: {
+        Row: {
+          created_at: string | null
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          role?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      team_base_prices: {
+        Row: {
+          category: string
+          created_at: string | null
+          details: string
+          id: string
+          item: string
+          notes: string
+          price: number | null
+          sort_order: number
+          unit: string
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string | null
+          details?: string
+          id?: string
+          item: string
+          notes?: string
+          price?: number | null
+          sort_order?: number
+          unit?: string
+          updated_at?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string | null
+          details?: string
+          id?: string
+          item?: string
+          notes?: string
+          price?: number | null
+          sort_order?: number
+          unit?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      team_certificates: {
+        Row: {
+          file_name: string
+          file_path: string
+          id: string
+          issued_on: string
+          issuer: string | null
+          person_id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          file_name: string
+          file_path: string
+          id?: string
+          issued_on: string
+          issuer?: string | null
+          person_id: string
+          title: string
+        }
+        Update: {
+          file_name?: string
+          file_path?: string
+          id?: string
+          issued_on?: string
+          issuer?: string | null
+          person_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_certificates_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_client_packages: {
+        Row: {
+          access_hash: string
+          active: boolean
+          client: string
+          created_at: string
+          facilities: string[]
+          id: string
+          name: string
+          options: NonNullable<Json>
+          pax: number
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          access_hash: string
+          active?: boolean
+          client: string
+          created_at?: string
+          facilities?: string[]
+          id?: string
+          name: string
+          options?: NonNullable<Json>
+          pax: number
+          total: number
+        }
+        Update: {
+          access_hash?: string
+          active?: boolean
+          client?: string
+          created_at?: string
+          facilities?: string[]
+          id?: string
+          name?: string
+          options?: NonNullable<Json>
+          pax?: number
+          total?: number
+        }
+        Relationships: []
+      }
+      team_documents: {
+        Row: {
+          category: string | null
+          created_at: string
+          file_name: string
+          file_path: string
+          id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          created_at?: string
+          file_name: string
+          file_path: string
+          id?: string
+          title: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          file_name?: string
+          file_path?: string
+          id?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      team_events: {
+        Row: {
+          ends_at: string | null
+          id: string
+          location: string | null
+          notes: string | null
+          person_id: string | null
+          starts_at: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          ends_at?: string | null
+          id?: string
+          location?: string | null
+          notes?: string | null
+          person_id?: string | null
+          starts_at: string
+          title: string
+        }
+        Update: {
+          ends_at?: string | null
+          id?: string
+          location?: string | null
+          notes?: string | null
+          person_id?: string | null
+          starts_at?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_events_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_kpis: {
+        Row: {
+          actual: number
+          created_at: string
+          id: string
+          period: string
+          person_id: string | null
+          target: number
+          title: string
+          unit: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actual?: number
+          created_at?: string
+          id?: string
+          period: string
+          person_id?: string | null
+          target: number
+          title: string
+          unit?: string | null
+        }
+        Update: {
+          actual?: number
+          created_at?: string
+          id?: string
+          period?: string
+          person_id?: string | null
+          target?: number
+          title?: string
+          unit?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_kpis_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_members: {
+        Row: {
+          active: boolean
+          created_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string | null
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      team_messages: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author: string
+          body: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      team_payroll: {
+        Row: {
+          allowance: number
+          base_amount: number
+          deduction: number
+          id: string
+          notes: string | null
+          paid_on: string | null
+          period: string
+          person_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          allowance?: number
+          base_amount: number
+          deduction?: number
+          id?: string
+          notes?: string | null
+          paid_on?: string | null
+          period: string
+          person_id: string
+          status?: string
+        }
+        Update: {
+          allowance?: number
+          base_amount?: number
+          deduction?: number
+          id?: string
+          notes?: string | null
+          paid_on?: string | null
+          period?: string
+          person_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_payroll_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_people: {
+        Row: {
+          id: string
+          joined_on: string
+          name: string
+          position: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          joined_on: string
+          name: string
+          position?: string | null
+          status?: string
+        }
+        Update: {
+          id?: string
+          joined_on?: string
+          name?: string
+          position?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      team_private_details: {
+        Row: {
+          address: string | null
+          birth_date: string | null
+          created_at: string
+          email: string | null
+          id: string
+          notes: string | null
+          phone: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          birth_date?: string | null
+          created_at?: string
+          email?: string | null
+          id: string
+          notes?: string | null
+          phone?: string | null
+        }
+        Update: {
+          address?: string | null
+          birth_date?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          notes?: string | null
+          phone?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_private_details_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_tasks: {
+        Row: {
+          created_at: string
+          description: string | null
+          due_on: string | null
+          id: string
+          person_id: string | null
+          priority: string | null
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          due_on?: string | null
+          id?: string
+          person_id?: string | null
+          priority?: string | null
+          status?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          due_on?: string | null
+          id?: string
+          person_id?: string | null
+          priority?: string | null
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_tasks_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_worksheet_backups: {
+        Row: {
+          created_at: string
+          id: string
+          payload: NonNullable<Json>
+          reason: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          payload: NonNullable<Json>
+          reason: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          payload?: NonNullable<Json>
+          reason?: string
+        }
+        Relationships: []
+      }
+      team_worksheet_settings: {
+        Row: {
+          data: NonNullable<Json>
+          id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          data?: NonNullable<Json>
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      transportasi: {
+        Row: {
+          active: boolean | null
+          asal: string | null
+          created_at: string | null
+          description: string | null
+          frekuensi: string | null
+          id: number
+          jam: string | null
+          kode: string | null
+          name: string | null
+          tarif: number | null
+          tujuan: string | null
+          type: string | null
+          updated_at: string | null
+          via: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          asal?: string | null
+          created_at?: string | null
+          description?: string | null
+          frekuensi?: string | null
+          id?: number
+          jam?: string | null
+          kode?: string | null
+          name?: string | null
+          tarif?: number | null
+          tujuan?: string | null
+          type?: string | null
+          updated_at?: string | null
+          via?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          asal?: string | null
+          created_at?: string | null
+          description?: string | null
+          frekuensi?: string | null
+          id?: number
+          jam?: string | null
+          kode?: string | null
+          name?: string | null
+          tarif?: number | null
+          tujuan?: string | null
+          type?: string | null
+          updated_at?: string | null
+          via?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      vouchers: {
+        Row: {
+          active: boolean | null
+          applicable_type: string | null
+          code: string | null
+          created_at: string | null
+          description: string | null
+          discount_type: string | null
+          discount_value: number | null
+          expiry_date: string | null
+          id: number
+          kuliner_id: number | null
+          min_purchase: number | null
+          mitra_id: number | null
+          required_points: number | null
+          title: string | null
+          type: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          applicable_type?: string | null
+          code?: string | null
+          created_at?: string | null
+          description?: string | null
+          discount_type?: string | null
+          discount_value?: number | null
+          expiry_date?: string | null
+          id?: number
+          kuliner_id?: number | null
+          min_purchase?: number | null
+          mitra_id?: number | null
+          required_points?: number | null
+          title?: string | null
+          type?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          applicable_type?: string | null
+          code?: string | null
+          created_at?: string | null
+          description?: string | null
+          discount_type?: string | null
+          discount_value?: number | null
+          expiry_date?: string | null
+          id?: number
+          kuliner_id?: number | null
+          min_purchase?: number | null
+          mitra_id?: number | null
+          required_points?: number | null
+          title?: string | null
+          type?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      wisata: {
+        Row: {
+          active: boolean | null
+          category: string | null
+          created_at: string | null
+          description: string | null
+          entry_fee: number | null
+          facilities: string | null
+          google_maps_url: string | null
+          id: number
+          image: string | null
+          instagram: string | null
+          location: string | null
+          maps_embed_url: string | null
+          name: string | null
+          opening_hours: string | null
+          partner: boolean | null
+          phone: string | null
+          photos: string | null
+          rating: number | null
+          slug: string | null
+          updated_at: string | null
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          entry_fee?: number | null
+          facilities?: string | null
+          google_maps_url?: string | null
+          id?: number
+          image?: string | null
+          instagram?: string | null
+          location?: string | null
+          maps_embed_url?: string | null
+          name?: string | null
+          opening_hours?: string | null
+          partner?: boolean | null
+          phone?: string | null
+          photos?: string | null
+          rating?: number | null
+          slug?: string | null
+          updated_at?: string | null
+          website?: string | null
+        }
+        Update: {
+          active?: boolean | null
+          category?: string | null
+          created_at?: string | null
+          description?: string | null
+          entry_fee?: number | null
+          facilities?: string | null
+          google_maps_url?: string | null
+          id?: number
+          image?: string | null
+          instagram?: string | null
+          location?: string | null
+          maps_embed_url?: string | null
+          name?: string | null
+          opening_hours?: string | null
+          partner?: boolean | null
+          phone?: string | null
+          photos?: string | null
+          rating?: number | null
+          slug?: string | null
+          updated_at?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
+      yearbook_photo_submissions: {
+        Row: {
+          caption: string | null
+          created_at: string
+          id: string
+          mime_type: string
+          sender_name: string
+          status: string
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          caption?: string | null
+          created_at?: string
+          id?: string
+          mime_type: string
+          sender_name?: string
+          status?: string
+          storage_path: string
+        }
+        Update: {
+          caption?: string | null
+          created_at?: string
+          id?: string
+          mime_type?: string
+          sender_name?: string
+          status?: string
+          storage_path?: string
+        }
+        Relationships: []
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      cek_donasi_bibit: {
+        Args: { _kode: string }
+        Returns: {
+          catatan: string | null
+          catatan_tim: string | null
+          created_at: string | null
+          dibuat: string
+          diperbarui: string
+          id: number
+          jenis_bibit: string
+          jumlah: number
+          kode: string
+          lokasi_tanam: string | null
+          nama: string
+          status: string
+          updated_at: string | null
+          whatsapp: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "donasi_bibit"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      create_team_worksheet_backup: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      ggs_receive_booking: {
+        Args: { ip_hash: string; payload: Json }
+        Returns: string
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      hidden_portfolio_event_keys: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      is_team_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
+      mask_nama: { Args: { nama: string }; Returns: string }
+      open_team_client_package: {
+        Args: { code: string }
+        Returns: {
+          client: string
+          facilities: string[]
+          id: string
+          name: string
+          options: Json
+          pax: number
+          total: number
+        }[]
+      }
+      peringkat_donasi_bibit: {
+        Args: { _batas?: number }
+        Returns: {
+          donasi: number
+          jumlah: number
+          nama: string
+          peringkat: number
+          terakhir: string
+        }[]
+      }
+      restore_team_worksheet_backup: {
+        Args: { document: Json }
+        Returns: undefined
+      }
+      ringkasan_donasi_bibit: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          total_bibit: number
+          total_donasi: number
+          total_donor: number
+        }[]
+      }
+      team_worksheet_snapshot: { Args: { _reason: string }; Returns: string }
+    }
+    Enums: {
+      app_role: "admin"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {
+      app_role: ["admin"],
+    },
+  },
+} as const

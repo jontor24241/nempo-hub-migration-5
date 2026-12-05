@@ -8,8 +8,36 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+// @ts-expect-error plain JS helper without types
+import { legacyCss } from "./scripts/legacy-css.mjs";
+// @ts-expect-error plain JS helper without types
+import { LEGACY_JS_TARGET, browserPolyfills } from "./scripts/legacy-js.mjs";
 
 export default defineConfig({
+  vite: {
+    // Old tablets and phones cannot run newer JavaScript syntax.
+    build: { target: LEGACY_JS_TARGET },
+    plugins: [
+      {
+        // Older phone browsers ignore cascade layers and oklch colors, which breaks the layout.
+        name: "legacy-css",
+        apply: "build",
+        async generateBundle(_opts, bundle) {
+          if (this.environment?.name === 'client') {
+            this.emitFile({ type: 'asset', fileName: 'browser-compat.js', source: await browserPolyfills() });
+          }
+          for (const file of Object.values(bundle)) {
+            if (file.type === "asset" && file.fileName.endsWith(".css")) {
+              file.source = await legacyCss(String(file.source), file.fileName);
+            }
+            if (file.type === "chunk" && file.isEntry && this.environment?.name === "client") {
+              file.code = (await browserPolyfills()) + "\n" + file.code;
+            }
+          }
+        },
+      },
+    ],
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
