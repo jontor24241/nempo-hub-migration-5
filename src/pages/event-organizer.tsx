@@ -231,9 +231,6 @@ export default function EventOrganizerPage() {
                 <a href={NEMPO_CONSULT_URL} target="_blank" rel="noopener noreferrer">Konsultasi {selected.name} <ArrowRight /></a>
               </Button>
             </article>
-            <p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground">
-              Harga bisa disesuaikan dengan budget. Lihat semua rincian di <Link href="/price-list" className="font-semibold text-brand underline underline-offset-2">Daftar Harga</Link>.
-            </p>
           </div>
         </section>
 

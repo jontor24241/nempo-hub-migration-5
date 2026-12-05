@@ -71,6 +71,8 @@
 - [ ] Compare the team page with https://www.nempogarut.com/team and correct deployment-specific differences that can be reproduced.
 
 ## Simple GGS storage for GitHub + Vercel
+- [x] Removed EO package-price note and verified at 390/890/1280px; existing deployed-site desktop/phone checks passed. New EO removal reaches Vercel after owner redeploys.
+- [ ] Edit Teh Viving's GGS team photo to wear long sleeves, preserving her face and the existing photo layout.
 - [x] Owner clarified this migration only needs the appearance and system; old-data and account recovery are out of scope, and transaction records remain empty.
 - [x] Remove the technical server-configuration warning from GGS admin.
 - [x] Add private Vercel storage for GGS settings, bookings, transactions, and backups without the old database credentials.
