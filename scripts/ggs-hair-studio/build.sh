@@ -42,6 +42,7 @@ node "$HERE/patch-menu-content.mjs" "$APP"
 node "$HERE/patch-hapus-produk-beranda.mjs" "$APP"
 node "$HERE/patch-footer.mjs" "$APP"
 node "$HERE/patch-notifikasi.mjs" "$APP"
+node "$HERE/patch-popup-wa-home-service.mjs" "$APP"
 # AI service photos (Indonesian faces) matched to each price list row by pricelist-services.ts.
 cp "$HERE"/pricelist-photos/*.jpg "$APP/public/"
 cd "$APP"
