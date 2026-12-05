@@ -43,26 +43,8 @@ export const Route = createFileRoute("/ggs-hair-studio_/admin")({
 });
 
 function AdminGgs() {
-  const { unlocked, kurang } = Route.useLoaderData();
-  return (
-    <>
-      {kurang.length > 0 && <PeringatanServer kurang={kurang} />}
-      {unlocked ? <EditorGgs /> : <MasukGgs />}
-    </>
-  );
-}
-
-// Shown on hosts outside Lovable whose server settings are missing, so the owner knows what to add.
-function PeringatanServer({ kurang }: { kurang: string[] }) {
-  return (
-    <div role="alert" className="bg-amber-100 px-4 py-3 text-sm text-amber-950">
-      <p className="mx-auto max-w-3xl">
-        <strong>Data CMS belum tersambung.</strong> Server web ini belum punya pengaturan{" "}
-        {kurang.map((nama, i) => (<span key={nama}>{i > 0 && " dan "}<code className="break-all font-mono text-xs">{nama}</code></span>))}.
-        {" "}Tambahkan di pengaturan hosting (Vercel → Settings → Environment Variables), lalu deploy ulang. Login tetap bisa, tetapi data belum bisa dimuat atau disimpan.
-      </p>
-    </div>
-  );
+  const { unlocked } = Route.useLoaderData();
+  return unlocked ? <EditorGgs /> : <MasukGgs />;
 }
 
 function MasukGgs() {

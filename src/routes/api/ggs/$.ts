@@ -10,8 +10,9 @@ const balas = async (request: Request, splat: string | undefined) => {
     const { daftarLayanan } = await import("@/lib/ggs-layanan");
     let tersimpan: unknown;
     try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data } = await supabaseAdmin.from("ggs_cms").select("data").eq("key", "layanan").maybeSingle();
+      const { getGgsStore } = await import("@/lib/ggs-store.server");
+      const store = await getGgsStore();
+      const { data } = await store.from("ggs_cms").select("data").eq("key", "layanan").maybeSingle();
       tersimpan = data?.data;
     } catch {
       tersimpan = undefined;

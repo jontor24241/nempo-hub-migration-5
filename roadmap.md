@@ -69,3 +69,11 @@
 - [x] Home, /admin, and /team opened in the browser; both sign-ins reached their workspaces without runtime errors.
 - [x] Regenerated external setup SQL from the connected database catalog.
 - [ ] Compare the team page with https://www.nempogarut.com/team and correct deployment-specific differences that can be reproduced.
+
+## Simple GGS storage for GitHub + Vercel
+- [x] Remove the technical server-configuration warning from GGS admin.
+- [x] Add private Vercel storage for GGS settings, bookings, transactions, and backups without the old database credentials.
+- [x] Keep existing Lovable Cloud data available; never overwrite it or silently store only on one device.
+- [x] Verified GGS login, booking save/read after reload, public settings privacy, and deletion on tablet and phone against Cloud; 203 GGS tests passed, including the Blob driver, backup-date handling, and public-booking rate limit.
+- [ ] Verify with a real Vercel Blob store: blocked until the owner creates and connects their private store; no credential is available here.
+- [ ] Connect the owner's Vercel storage and redeploy: owner confirmed no Blob store exists; create one private store in their Vercel project (requires their Vercel access).

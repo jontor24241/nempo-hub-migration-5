@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { konfigurasiSesiAdminGgs, kunciSesiAdminGgs, pengaturanServerKurangGgs } from "./ggs-admin.server";
+import { konfigurasiSesiAdminGgs, kunciSesiAdminGgs } from "./ggs-admin.server";
 
 describe("Sesi admin GGS", () => {
   it("tidak menyimpan login melewati sesi browser", () => {
@@ -17,8 +17,4 @@ describe("Sesi admin GGS", () => {
     expect(cadangan).not.toBe(kunciSesiAdminGgs("kunci-server"));
   });
 
-  it("menyebut pengaturan database yang belum diisi", () => {
-    expect(pengaturanServerKurangGgs({})).toEqual(["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"]);
-    expect(pengaturanServerKurangGgs({ SUPABASE_URL: "u", SUPABASE_SERVICE_ROLE_KEY: "k" })).toEqual([]);
-  });
 });

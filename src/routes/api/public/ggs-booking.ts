@@ -21,14 +21,22 @@ export const Route = createFileRoute("/api/public/ggs-booking")({
       return Response.json({ error: "Karyawan tidak sesuai studio." }, { status: 400 });
     try {
       const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-      const secret = (await import("@/lib/runtime-secret.server")).kunciRuntime();
+      const token = process.env['BLOB_READ_WRITE_TOKEN'];
+      const secret = (await import("@/lib/runtime-secret.server")).kunciRuntime() || token;
       if (!secret) throw new Error("Missing runtime key");
       const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`ggs-booking:${secret}:${ip}`));
       const ipHash = Array.from(new Uint8Array(hash), (v) => v.toString(16).padStart(2, "0")).join("");
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data, error } = await supabaseAdmin.rpc("ggs_receive_booking", { payload: b, ip_hash: ipHash });
-      if (error) throw error;
-      if (!data) return Response.json({ error: "Terlalu banyak kiriman. Coba lagi dalam 15 menit atau hubungi WhatsApp studio." }, { status: 429 });
+      let accepted: boolean;
+      if (token) {
+        const { receiveBlobBooking } = await import("@/lib/ggs-store.server");
+        accepted = await receiveBlobBooking(token, b, ipHash);
+      } else {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { data, error } = await supabaseAdmin.rpc("ggs_receive_booking", { payload: b, ip_hash: ipHash });
+        if (error) throw error;
+        accepted = Boolean(data);
+      }
+      if (!accepted) return Response.json({ error: "Terlalu banyak kiriman. Coba lagi dalam 15 menit atau hubungi WhatsApp studio." }, { status: 429 });
       return Response.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
     } catch { return Response.json({ error: "Booking belum tersimpan. Coba lagi sebentar." }, { status: 503 }); }
   } } },

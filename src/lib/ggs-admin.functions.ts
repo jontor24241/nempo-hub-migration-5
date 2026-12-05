@@ -13,10 +13,9 @@ import { ggsBookingSchema, type GgsBooking } from "./ggs-booking";
 import { TEAM_GROUPS } from "../../scripts/ggs-hair-studio/team-data";
 
 async function sesiAdminGgs() {
-  const { konfigurasiSesiAdminGgs } = await import("./ggs-admin.server");
-  const { kunciRuntime } = await import("./runtime-secret.server");
+  const { getGgsSessionConfig } = await import("./ggs-admin.server");
   setResponseHeader("Cache-Control", "private, no-store");
-  return useSession<{ ggsAdmin?: boolean }>(konfigurasiSesiAdminGgs(kunciRuntime()));
+  return useSession<{ ggsAdmin?: boolean }>(getGgsSessionConfig());
 }
 
 async function wajibAdmin() {
@@ -29,8 +28,7 @@ export const statusAdminGgs = createServerFn({ method: "GET" }).handler(async ()
   const unlocked = session.data.ggsAdmin === true;
   // Reissue older persistent logins as browser-session cookies after this change.
   if (unlocked) await session.update({ ggsAdmin: true });
-  const { pengaturanServerKurangGgs } = await import("./ggs-admin.server");
-  return { unlocked, kurang: pengaturanServerKurangGgs() };
+  return { unlocked };
 });
 
 export const masukAdminGgs = createServerFn({ method: "POST" })
@@ -60,10 +58,11 @@ export const muatBookingGgs = createServerFn({ method: "GET" }).handler(async ()
 
 // Plain helper so the backup can read bookings without calling another server function.
 async function semuaBookingGgs(): Promise<GgsBooking[]> {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { getGgsStore } = await import("./ggs-store.server");
+  const store = await getGgsStore();
   const rows: GgsBooking[] = [];
   for (let offset = 0; ; offset += 1000) {
-    const { data, error } = await supabaseAdmin.from("ggs_cms").select("key, data").like("key", "booking:%").order("key").range(offset, offset + 999);
+    const { data, error } = await store.from("ggs_cms").select("key, data").like("key", "booking:%").order("key").range(offset, offset + 999);
     if (error) throw new Error("Booking belum bisa dimuat. Coba lagi.");
     for (const row of data ?? []) {
       const parsed = ggsBookingSchema.safeParse(row.data);
@@ -80,8 +79,9 @@ export const simpanBookingGgs = createServerFn({ method: "POST" })
     await wajibAdmin();
     if (data.staffId && !TEAM_GROUPS.find((g) => g.id === data.studio)?.members.some((m) => m.id === data.staffId))
       throw new Error("Karyawan tidak sesuai studio.");
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("ggs_cms").upsert({ key: `booking:${data.id}`, data, updated_at: new Date().toISOString() });
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
+    const { error } = await store.from("ggs_cms").upsert({ key: `booking:${data.id}`, data, updated_at: new Date().toISOString() });
     if (error) throw new Error("Booking gagal disimpan. Coba lagi.");
     return { ok: true };
   });
@@ -90,16 +90,18 @@ export const hapusBookingGgs = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data }) => {
     await wajibAdmin();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("ggs_cms").delete().eq("key", `booking:${data.id}`);
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
+    const { error } = await store.from("ggs_cms").delete().eq("key", `booking:${data.id}`);
     if (error) throw new Error("Booking gagal dihapus. Coba lagi.");
     return { ok: true };
   });
 
 export const muatCmsGgs = createServerFn({ method: "GET" }).handler(async () => {
   await wajibAdmin();
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin.from("ggs_cms").select("key, data, updated_at").in("key", ["jadwal", "diskon", "layanan"]);
+  const { getGgsStore } = await import("./ggs-store.server");
+  const store = await getGgsStore();
+  const { data, error } = await store.from("ggs_cms").select("key, data, updated_at").in("key", ["jadwal", "diskon", "layanan"]);
   if (error) throw new Error("Data CMS GGS belum bisa dimuat.");
   return (data ?? []).map((r) => ({ key: r.key, data: JSON.stringify(r.data), updatedAt: r.updated_at }));
 });
@@ -108,8 +110,9 @@ export const simpanCmsGgs = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => ggsCmsSaveSchema.parse(input))
   .handler(async ({ data }) => {
     await wajibAdmin();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("ggs_cms")
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
+    const { error } = await store.from("ggs_cms")
       .upsert({ key: data.key, data: data.data, updated_at: new Date().toISOString() });
     if (error) throw new Error("Gagal menyimpan. Coba lagi.");
     return { ok: true };
@@ -124,12 +127,13 @@ export const aturStatusKaryawanGgs = createServerFn({ method: "POST" })
     const today = jakartaToday();
     const selisih = scheduleDaysFromToday(data.date, today);
     if (selisih < 0 || selisih > 31) throw new Error("Pilih hari ini sampai sebulan ke depan.");
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row, error: bacaError } = await supabaseAdmin.from("ggs_cms").select("data").eq("key", "jadwal").maybeSingle();
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
+    const { data: row, error: bacaError } = await store.from("ggs_cms").select("data").eq("key", "jadwal").maybeSingle();
     if (bacaError) throw new Error("Jadwal belum bisa dimuat. Coba lagi.");
     const jadwal = ggsScheduleSchema.parse(row?.data ?? bawaanJadwal);
     if (!jadwal.staff.some((s) => s.id === data.staffId)) throw new Error("Karyawan belum punya jadwal. Isi dulu di Karyawan › Jadwal tetap.");
-    const { error } = await supabaseAdmin.from("ggs_cms")
+    const { error } = await store.from("ggs_cms")
       .upsert({ key: "jadwal", data: aturJamTerisi(jadwal, data.staffId, data.date, data.times, today), updated_at: new Date().toISOString() });
     if (error) throw new Error("Gagal menyimpan. Coba lagi.");
     return { ok: true };
@@ -153,22 +157,23 @@ const kolomBagiHasil = (total: number, staffId: string, share?: GgsShare) =>
     ? { share_type: share.type, share_value: share.value, share_amount: bagiHasil(total, share) }
     : { share_type: "", share_value: 0, share_amount: 0 };
 
-// Cashier (menu "Kasir"): every call checks the admin session, then uses the service client.
+// Cashier (menu "Kasir"): every call checks the admin session before opening the private store.
 export const catatPenjualanGgs = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => ggsSaleSchema.parse(input))
   .handler(async ({ data }) => {
     await wajibAdmin();
     const total = totalPenjualan(data.items);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
     if (data.discountId) {
-      const { data: row, error } = await supabaseAdmin.from("ggs_cms").select("data").eq("key", "diskon").maybeSingle();
+      const { data: row, error } = await store.from("ggs_cms").select("data").eq("key", "diskon").maybeSingle();
       if (error) throw new Error("Diskon belum bisa diperiksa. Coba lagi.");
       const list = ggsDiscountListSchema.parse(row?.data ?? bawaanDiskon);
       if (!diskonUntukPenjualan(list, data.discountId, data.studio, data.items, jakartaToday()))
         throw new Error("Diskon tidak berlaku untuk studio, tanggal, atau item pesanan ini.");
     }
     const paid = data.payment === "tunai" ? data.paid : total;
-    const { data: baru, error } = await supabaseAdmin.from("ggs_sales").insert({
+    const { data: baru, error } = await store.from("ggs_sales").insert({
       studio: data.studio, customer: data.customer, customer_wa: data.customerWa ?? "", staff_id: data.staffId, items: data.items, total,
       paid, payment: data.payment, note: data.note,
       discount_id: data.discountId ?? null, ...kolomBagiHasil(total, data.staffId, data.share),
@@ -182,8 +187,9 @@ export const daftarPenjualanGgs = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<GgsSale[]> => {
     await wajibAdmin();
     const { from, to } = rentangHariJakarta(data.date);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: rows, error } = await supabaseAdmin.from("ggs_sales")
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
+    const { data: rows, error } = await store.from("ggs_sales")
       .select(KOLOM_SALE)
       .gte("created_at", from).lt("created_at", to).order("created_at", { ascending: false }).limit(500);
     if (error) throw new Error("Transaksi belum bisa dimuat.");
@@ -194,8 +200,9 @@ export const batalkanPenjualanGgs = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data }) => {
     await wajibAdmin();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("ggs_sales").delete().eq("id", data.id);
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
+    const { error } = await store.from("ggs_sales").delete().eq("id", data.id);
     if (error) throw new Error("Transaksi gagal dibatalkan.");
     return { ok: true };
   });
@@ -207,8 +214,9 @@ export const ubahPenjualanGgs = createServerFn({ method: "POST" })
     await wajibAdmin();
     const sale = data.sale;
     const total = totalPenjualan(sale.items);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: lama, error: bacaError } = await supabaseAdmin.from("ggs_sales")
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
+    const { data: lama, error: bacaError } = await store.from("ggs_sales")
       .select("discount_id, studio, items, share_type, share_value, customer_wa").eq("id", data.id).maybeSingle();
     if (bacaError) throw new Error("Transaksi belum bisa diperiksa. Coba lagi.");
     if (!lama) throw new Error("Transaksi tidak ditemukan atau sudah dihapus.");
@@ -217,7 +225,7 @@ export const ubahPenjualanGgs = createServerFn({ method: "POST" })
       // An unchanged historical discount stays valid when only notes/payment/date are corrected.
       const sama = lama.discount_id === sale.discountId && lama.studio === sale.studio && JSON.stringify(lama.items) === JSON.stringify(sale.items);
       if (!sama) {
-        const { data: row, error } = await supabaseAdmin.from("ggs_cms").select("data").eq("key", "diskon").maybeSingle();
+        const { data: row, error } = await store.from("ggs_cms").select("data").eq("key", "diskon").maybeSingle();
         if (error) throw new Error("Diskon belum bisa diperiksa. Coba lagi.");
         const list = ggsDiscountListSchema.parse(row?.data ?? bawaanDiskon);
         if (!diskonUntukPenjualan(list, sale.discountId, sale.studio, sale.items, tanggalTransaksiJakarta(data.createdAt)))
@@ -225,7 +233,7 @@ export const ubahPenjualanGgs = createServerFn({ method: "POST" })
       }
     }
 
-    const { data: updated, error } = await supabaseAdmin.from("ggs_sales").update({
+    const { data: updated, error } = await store.from("ggs_sales").update({
       created_at: data.createdAt, studio: sale.studio, customer: sale.customer, customer_wa: sale.customerWa ?? lama.customer_wa, staff_id: sale.staffId,
       items: sale.items, total, paid: sale.payment === "tunai" ? sale.paid : total,
       payment: sale.payment, note: sale.note, discount_id: sale.discountId ?? null,
@@ -243,13 +251,14 @@ export const ubahBagiHasilGgs = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => ggsShareEditSchema.parse(input))
   .handler(async ({ data }) => {
     await wajibAdmin();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: lama, error: bacaError } = await supabaseAdmin.from("ggs_sales").select("total, staff_id").eq("id", data.id).maybeSingle();
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
+    const { data: lama, error: bacaError } = await store.from("ggs_sales").select("total, staff_id").eq("id", data.id).maybeSingle();
     if (bacaError) throw new Error("Transaksi belum bisa diperiksa. Coba lagi.");
     if (!lama) throw new Error("Transaksi tidak ditemukan atau sudah dihapus.");
     const hasil = hitungUlangBagiHasil(lama.total, lama.staff_id, data.share);
     if (!hasil.ok) throw new Error(hasil.pesan);
-    const { data: updated, error } = await supabaseAdmin.from("ggs_sales").update(hasil.kolom).eq("id", data.id).select("id").maybeSingle();
+    const { data: updated, error } = await store.from("ggs_sales").update(hasil.kolom).eq("id", data.id).select("id").maybeSingle();
     if (error) throw new Error("Bagi hasil gagal disimpan. Coba lagi.");
     if (!updated) throw new Error("Transaksi tidak ditemukan atau sudah dihapus.");
     return { ok: true, bagian: hasil.kolom.share_amount };
@@ -264,10 +273,11 @@ export const rekapPenjualanGgs = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<GgsSale[]> => {
     await wajibAdmin();
     const { from, to } = rentangPeriodeJakarta(data.from, data.to);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
     const sales: GgsSale[] = [];
     for (let page = 0; page < 20; page += 1) {
-      const { data: rows, error } = await supabaseAdmin.from("ggs_sales")
+      const { data: rows, error } = await store.from("ggs_sales")
         .select(KOLOM_SALE)
         .gte("created_at", from).lt("created_at", to).order("created_at", { ascending: false }).order("id")
         .range(page * 1000, page * 1000 + 999);
@@ -284,10 +294,11 @@ export const semuaPenjualanGgs = createServerFn({ method: "GET" })
     .refine((v) => !v.from || !v.to || v.from <= v.to, { message: "Tanggal mulai tidak boleh melewati tanggal akhir." }).parse(input))
   .handler(async ({ data }): Promise<GgsSale[]> => {
     await wajibAdmin();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
     const sales: GgsSale[] = [];
     for (let page = 0; page < 100; page += 1) {
-      let query = supabaseAdmin.from("ggs_sales")
+      let query = store.from("ggs_sales")
         .select(KOLOM_SALE)
         .order("created_at", { ascending: false }).order("id");
       if (data.from) query = query.gte("created_at", rentangHariJakarta(data.from).from);
@@ -305,12 +316,13 @@ export const semuaPenjualanGgs = createServerFn({ method: "GET" })
 export const unduhBackupGgs = createServerFn({ method: "GET" }).handler(async () => {
   await wajibAdmin();
   const { GGS_BACKUP_FORMAT, GGS_BACKUP_SETTINGS } = await import("./ggs-backup");
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data: cms, error } = await supabaseAdmin.from("ggs_cms").select("key, data");
+  const { getGgsStore } = await import("./ggs-store.server");
+  const store = await getGgsStore();
+  const { data: cms, error } = await store.from("ggs_cms").select("key, data");
   if (error) throw new Error("Backup belum bisa dibuat. Coba lagi.");
   const transaksi: unknown[] = [];
   for (let dari = 0; ; dari += 1000) {
-    const { data, error: e } = await supabaseAdmin.from("ggs_sales").select("*").order("created_at").range(dari, dari + 999);
+    const { data, error: e } = await store.from("ggs_sales").select("*").order("created_at").range(dari, dari + 999);
     if (e) throw new Error("Backup belum bisa dibuat. Coba lagi.");
     transaksi.push(...(data ?? []));
     if (!data || data.length < 1000) break;
@@ -328,11 +340,12 @@ export const pulihkanBackupGgs = createServerFn({ method: "POST" })
     const { bacaBackupGgs, GGS_BACKUP_SETTINGS } = await import("./ggs-backup");
     const r = bacaBackupGgs(data.teks);
     if (!r.ok) throw new Error(r.pesan);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { getGgsStore } = await import("./ggs-store.server");
+    const store = await getGgsStore();
     const now = new Date().toISOString();
     const bookings = r.backup.booking.map((b) => ({ key: `booking:${b.id}`, data: b, updated_at: now }));
     for (let i = 0; i < bookings.length; i += 500) {
-      const { error } = await supabaseAdmin.from("ggs_cms").upsert(bookings.slice(i, i + 500), { onConflict: "key", ignoreDuplicates: true });
+      const { error } = await store.from("ggs_cms").upsert(bookings.slice(i, i + 500), { onConflict: "key", ignoreDuplicates: true });
       if (error) throw new Error("Booking gagal dipulihkan. Coba lagi.");
     }
     const rows = GGS_BACKUP_SETTINGS.flatMap((key) => {
@@ -340,13 +353,13 @@ export const pulihkanBackupGgs = createServerFn({ method: "POST" })
       return isi ? [{ key, data: isi as never, updated_at: now }] : [];
     });
     if (rows.length) {
-      const { error } = await supabaseAdmin.from("ggs_cms").upsert(rows);
+      const { error } = await store.from("ggs_cms").upsert(rows);
       if (error) throw new Error("Pengaturan gagal dipulihkan. Coba lagi.");
     }
     const sales = r.backup.transaksi.map((s) => ({ ...s, items: s.items as never }));
     for (let i = 0; i < sales.length; i += 500) {
       // Existing transactions are kept as they are; only missing ones come back.
-      const { error } = await supabaseAdmin.from("ggs_sales").upsert(sales.slice(i, i + 500), { onConflict: "id", ignoreDuplicates: true });
+      const { error } = await store.from("ggs_sales").upsert(sales.slice(i, i + 500), { onConflict: "id", ignoreDuplicates: true });
       if (error) throw new Error("Transaksi gagal dipulihkan. Coba lagi.");
     }
     return { pengaturan: rows.length, transaksi: sales.length };
