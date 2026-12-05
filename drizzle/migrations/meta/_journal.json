@@ -1,20 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1796477855425,
-      "tag": "0000_restore_admin_grant_trigger",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1796477870743,
-      "tag": "0001_revoke_public_reads_of_settings_and_proposals",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }
