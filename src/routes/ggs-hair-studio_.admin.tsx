@@ -70,11 +70,6 @@ function MasukGgs() {
           <h1 className="text-2xl font-semibold">Admin GGS Hair Studio</h1>
           <p className="mt-1 text-sm text-[#6b5a4a]">Kelola booking, kasir, karyawan, transaksi, diskon, dan layanan GGS Hair Studio.</p>
         </div>
-        <div className="rounded-xl border border-border bg-muted/40 p-4 text-sm text-muted-foreground" aria-label="Informasi login admin">
-          <p className="font-medium text-foreground">Login khusus admin GGS</p>
-          <p className="mt-1">Gunakan password admin GGS yang sudah ditetapkan. Password diminta lagi setelah browser ditutup.</p>
-          <p className="mt-2 text-xs">Isi CMS: Booking, Home Service, Kasir, Karyawan, Transaksi, Poin, Bagi hasil, Dashboard, Backup, Diskon, dan Layanan.</p>
-        </div>
         <div className="space-y-2">
           <Label htmlFor="ggs-password">Password</Label>
           <Input id="ggs-password" name="password" type="password" inputMode="numeric" autoComplete="current-password" required maxLength={128} className="h-12 text-base" />

@@ -3,11 +3,25 @@ import postcss from "postcss";
 import cascadeLayers from "@csstools/postcss-cascade-layers";
 import { transform } from "lightningcss";
 
+const UNLAYERED_BOOST = 10; // matches the boost the layer polyfill gives unlayered rules in the main Tailwind sheet
 const targets = { chrome: 64 << 16, safari: 12 << 16, firefox: 68 << 16, samsung: 8 << 16 };
 
 export async function legacyCss(css, filename = "style.css") {
   const unlayered = (await postcss([cascadeLayers()]).process(css, { from: undefined })).css;
   const compatible = postcss.parse(unlayered);
+  // Separate CSS chunks (component stylesheets) have no layers, so the polyfill leaves their
+  // specificity untouched while Tailwind's layered base rules get boosted; give them the same
+  // boost as unlayered rules in the main sheet so they still win, as in real browsers.
+  if (!/@layer\b/.test(css)) {
+    const boost = ':not(#\\#)'.repeat(UNLAYERED_BOOST);
+    compatible.walkRules((rule) => {
+      if (rule.parent?.type === 'atrule' && /keyframes$/i.test(rule.parent.name)) return;
+      rule.selectors = rule.selectors.map((sel) => {
+        const m = sel.match(/^(.*?)(::?(?:before|after|placeholder|marker|selection|backdrop|-webkit-[a-z-]+))?$/);
+        return m ? `${m[1]}${boost}${m[2] ?? ''}` : sel;
+      });
+    });
+  }
   compatible.walkDecls((decl) => {
     const fallback = decl.value.replace(/\b(\d*\.?\d+)(?:dvh|svh|lvh)\b/g, '$1vh')
       .replace(/\b(\d*\.?\d+)(?:dvw|svw|lvw)\b/g, '$1vw')

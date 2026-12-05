@@ -28,7 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-- Built CSS (main app via the `legacy-css` plugin in vite.config.ts, GGS and Garut Beans via their build.sh) goes through `scripts/legacy-css.mjs`, which removes cascade layers and converts modern colors; why: older/cheap phone browsers ignore Tailwind v4 layers and the layout falls apart.
+- Built CSS (main app via the `legacy-css` plugin in vite.config.ts, GGS and Garut Beans via their build.sh) goes through `scripts/legacy-css.mjs`, which removes cascade layers and converts modern colors; why: older/cheap phone browsers ignore Tailwind v4 layers and the layout falls apart. Layer-free CSS chunks get the same specificity boost as unlayered main-sheet rules; why: otherwise boosted Tailwind base rules override component styles on the deployed site.
 - GGS service/product lists and studio info embed bundled content during `patch-beranda.mjs`, using it only while live data is unavailable; why: connection failures must not hide content, while successful admin data (including an empty list) remains authoritative.
 - GGS photo optimization converts built photos to WebP and rewrites static references with `webp-images.py`; generated services use WebP, original URL aliases and PNG device/print icons remain; why: lighter photo requests must not break saved links or older device icons.
 - Mount the shared app download offer above the Nempo and Raksa footers, not in the global router; show install instructions inline on demand; why: the download offer must not cover page content or bottom navigation.
