@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:look": "python3 scripts/check-look/check_vercel_look.py"
   },
   "overrides": {
     "rolldown": "1.2.1",

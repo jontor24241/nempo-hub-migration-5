@@ -1,0 +1,21 @@
+name: Check Vercel look
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site address to check
+        default: https://www.nempogarut.com
+jobs:
+  look:
+    if: github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python scripts/check-look/check_vercel_look.py "${{ github.event.deployment_status.environment_url || inputs.url }}"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: screenshots, path: /tmp/look-*.png }
